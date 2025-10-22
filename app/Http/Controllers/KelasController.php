@@ -9,26 +9,55 @@ class KelasController extends Controller
 {
     public function index()
     {
-        // Ambil semua data kelas dan kirim sebagai JSON
         return response()->json(Kelas::all());
     }
 
     public function store(Request $request)
     {
-        // Validasi input supaya tidak kosong
         $request->validate([
             'nama_kelas' => 'required|string|max:100',
         ]);
 
-        // Simpan data ke database
         $kelas = Kelas::create([
             'nama_kelas' => $request->nama_kelas
         ]);
 
-        // Kirim respons JSON
         return response()->json([
             'message' => 'Kelas berhasil ditambahkan',
             'data' => $kelas
         ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        if ($request->isMethod('put') || $request->isMethod('patch')) {
+            $request->merge($request->all());
+        }
+
+        $request->validate([
+            'nama_kelas' => 'required|string|max:100',
+        ]);
+
+        $kelas = Kelas::findOrFail($id);
+        $kelas->update([
+            'nama_kelas' => $request->nama_kelas
+        ]);
+
+        return response()->json([
+            'message' => 'Kelas berhasil diperbarui',
+            'data' => $kelas
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        $kelas = Kelas::find($id);
+        if (!$kelas) {
+            return response()->json(['message' => 'Kelas tidak ditemukan'], 404);
+        }
+
+        $kelas->delete();
+
+        return response()->json(['message' => 'Kelas berhasil dihapus']);
     }
 }

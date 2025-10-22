@@ -8,10 +8,17 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
 class SoalImport implements ToModel, WithHeadingRow
 {
+    protected $mapel_id;
+
+    public function __construct($mapel_id)
+    {
+        $this->mapel_id = $mapel_id;
+    }
+    
     public function model(array $row)
     {
         return new Soal([
-            'mapel_id' => $row['mapel_id'],
+            'mapel_id' => $this->mapel_id,
             'pertanyaan' => $row['pertanyaan'],
             'opsi_a' => $row['opsi_a'],
             'opsi_b' => $row['opsi_b'],
@@ -20,4 +27,5 @@ class SoalImport implements ToModel, WithHeadingRow
             'jawaban_benar' => $row['jawaban_benar'],
         ]);
     }
+    
 }
